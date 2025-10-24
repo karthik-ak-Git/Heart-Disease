@@ -1,0 +1,47 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    container_name: heart-disease-predictor
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./app:/app/app
+      - ./dataset.csv:/app/dataset.csv
+      - model-data:/app/app/model_data
+    environment:
+      - ENVIRONMENT=production
+      - LOG_LEVEL=info
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api-status"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - heart-disease-network
+
+  # Optional: Add a reverse proxy (nginx) for production
+  nginx:
+    image: nginx:alpine
+    container_name: heart-disease-nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - web
+    restart: unless-stopped
+    networks:
+      - heart-disease-network
+
+volumes:
+  model-data:
+    driver: local
+
+networks:
+  heart-disease-network:
+    driver: bridge
