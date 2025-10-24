@@ -23,8 +23,15 @@
         }
 
         @keyframes gradientShift {
-            0%, 100% { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
-            50% { background: linear-gradient(135deg, #764ba2 0%, #667eea 100%); }
+
+            0%,
+            100% {
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            }
+
+            50% {
+                background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+            }
         }
 
         .container {
@@ -43,6 +50,7 @@
                 opacity: 0;
                 transform: translateY(30px);
             }
+
             to {
                 opacity: 1;
                 transform: translateY(0);
@@ -70,8 +78,15 @@
         }
 
         @keyframes float {
-            0%, 100% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-10px) rotate(180deg); }
+
+            0%,
+            100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-10px) rotate(180deg);
+            }
         }
 
         .header h1 {
@@ -110,6 +125,7 @@
                 opacity: 0;
                 transform: translateY(-20px);
             }
+
             to {
                 opacity: 1;
                 transform: translateY(0);
@@ -178,7 +194,7 @@
             left: -100%;
             width: 100%;
             height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
             transition: left 0.5s;
         }
 
@@ -206,6 +222,7 @@
                 opacity: 0;
                 transform: translateY(20px);
             }
+
             to {
                 opacity: 1;
                 transform: translateY(0);
@@ -244,8 +261,15 @@
         }
 
         @keyframes pulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.05); }
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
         }
 
         .prediction-positive {
@@ -320,8 +344,25 @@
         }
 
         @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes fadeOut {
+            from {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+            to {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
         }
 
         @media (max-width: 768px) {
@@ -329,15 +370,15 @@
                 margin: 10px;
                 border-radius: 15px;
             }
-            
+
             .content {
                 padding: 20px;
             }
-            
+
             .header h1 {
                 font-size: 2rem;
             }
-            
+
             .form-grid {
                 grid-template-columns: 1fr;
             }
@@ -376,49 +417,57 @@
                     <div class="form-group">
                         <label><i class="fas fa-heart"></i> Chest Pain Type (0-3)</label>
                         <input type="number" name="chest_pain_type" min="0" max="3" step="1" required
-                            value="{{ form_data.chest_pain_type if form_data is defined else '' }}" placeholder="0, 1, 2, or 3">
+                            value="{{ form_data.chest_pain_type if form_data is defined else '' }}"
+                            placeholder="0, 1, 2, or 3">
                     </div>
 
                     <div class="form-group">
                         <label><i class="fas fa-tint"></i> Resting Blood Pressure</label>
                         <input type="number" name="resting_blood_pressure" step="0.1" required
-                            value="{{ form_data.resting_blood_pressure if form_data is defined else '' }}" placeholder="Blood pressure value">
+                            value="{{ form_data.resting_blood_pressure if form_data is defined else '' }}"
+                            placeholder="Blood pressure value">
                     </div>
 
                     <div class="form-group">
                         <label><i class="fas fa-droplet"></i> Cholesterol</label>
                         <input type="number" name="cholesterol" step="0.1" required
-                            value="{{ form_data.cholesterol if form_data is defined else '' }}" placeholder="Cholesterol level">
+                            value="{{ form_data.cholesterol if form_data is defined else '' }}"
+                            placeholder="Cholesterol level">
                     </div>
 
                     <div class="form-group">
                         <label><i class="fas fa-cookie-bite"></i> Fasting Blood Sugar (0 = No, 1 = Yes)</label>
                         <input type="number" name="fasting_blood_sugar" min="0" max="1" step="1" required
-                            value="{{ form_data.fasting_blood_sugar if form_data is defined else '' }}" placeholder="0 or 1">
+                            value="{{ form_data.fasting_blood_sugar if form_data is defined else '' }}"
+                            placeholder="0 or 1">
                     </div>
 
                     <div class="form-group">
                         <label><i class="fas fa-wave-square"></i> Resting ECG (0-2)</label>
                         <input type="number" name="resting_ecg" min="0" max="2" step="1" required
-                            value="{{ form_data.resting_ecg if form_data is defined else '' }}" placeholder="0, 1, or 2">
+                            value="{{ form_data.resting_ecg if form_data is defined else '' }}"
+                            placeholder="0, 1, or 2">
                     </div>
 
                     <div class="form-group">
                         <label><i class="fas fa-running"></i> Max Heart Rate</label>
                         <input type="number" name="max_heart_rate" step="0.1" required
-                            value="{{ form_data.max_heart_rate if form_data is defined else '' }}" placeholder="Maximum heart rate">
+                            value="{{ form_data.max_heart_rate if form_data is defined else '' }}"
+                            placeholder="Maximum heart rate">
                     </div>
 
                     <div class="form-group">
                         <label><i class="fas fa-exclamation-triangle"></i> Exercise Angina (0 = No, 1 = Yes)</label>
                         <input type="number" name="exercise_angina" min="0" max="1" step="1" required
-                            value="{{ form_data.exercise_angina if form_data is defined else '' }}" placeholder="0 or 1">
+                            value="{{ form_data.exercise_angina if form_data is defined else '' }}"
+                            placeholder="0 or 1">
                     </div>
 
                     <div class="form-group">
                         <label><i class="fas fa-chart-line"></i> Oldpeak</label>
                         <input type="number" name="oldpeak" step="0.1" required
-                            value="{{ form_data.oldpeak if form_data is defined else '' }}" placeholder="ST depression value">
+                            value="{{ form_data.oldpeak if form_data is defined else '' }}"
+                            placeholder="ST depression value">
                     </div>
 
                     <div class="form-group">
@@ -428,9 +477,15 @@
                     </div>
                 </div>
 
-                <button type="submit" class="submit-btn">
-                    <i class="fas fa-brain"></i> Predict Heart Disease Risk
-                </button>
+                <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                    <button type="button" class="submit-btn" onclick="loadSampleData()"
+                        style="flex: 1; min-width: 200px; background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);">
+                        <i class="fas fa-file-import"></i> Load Sample Data
+                    </button>
+                    <button type="submit" class="submit-btn" style="flex: 2; min-width: 250px;">
+                        <i class="fas fa-brain"></i> Predict Heart Disease Risk
+                    </button>
+                </div>
             </form>
 
             <div class="loading" id="loading">
@@ -442,14 +497,17 @@
             <div class="result-container">
                 <div class="result-card">
                     <div class="result-label">Prediction Result:</div>
-                    <div class="prediction-text {{ 'prediction-positive' if prediction==1 else 'prediction-negative' }}">
+                    <div
+                        class="prediction-text {{ 'prediction-positive' if prediction==1 else 'prediction-negative' }}">
                         <i class="fas {{ 'fa-exclamation-triangle' if prediction==1 else 'fa-check-circle' }}"></i>
                         {{ "Heart Disease Detected" if prediction==1 else "Normal - No Heart Disease" }}
                     </div>
                     {% if probability %}
-                    <div style="margin-top: 15px; padding: 10px; background: rgba(255,255,255,0.8); border-radius: 8px; border: 1px solid #e0e0e0;">
+                    <div
+                        style="margin-top: 15px; padding: 10px; background: rgba(255,255,255,0.8); border-radius: 8px; border: 1px solid #e0e0e0;">
                         <p style="margin: 0; font-weight: 600; color: #2d3436;">
-                            <i class="fas fa-chart-line"></i> <strong>Confidence Score:</strong> {{ probability }}% chance of heart disease
+                            <i class="fas fa-chart-line"></i> <strong>Confidence Score:</strong> {{ probability }}%
+                            chance of heart disease
                         </p>
                     </div>
                     {% endif %}
@@ -467,19 +525,21 @@
                 {% endif %}
 
                 <form method="post" action="/download-report" style="margin-bottom: 25px;">
-                  {% if form_data %}
-                  {% for key, val in form_data.items() %}
+                    {% if form_data %}
+                    {% for key, val in form_data.items() %}
                     <input type="hidden" name="{{ key }}" value="{{ val }}">
-                  {% endfor %}
-                  {% endif %}
-                  <button type="submit" style="padding: 12px 24px; background: #0984e3; color: white; border: none; border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; margin-top: 10px;">
-                    📄 Download PDF Report
-                  </button>
+                    {% endfor %}
+                    {% endif %}
+                    <button type="submit"
+                        style="padding: 12px 24px; background: #0984e3; color: white; border: none; border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; margin-top: 10px;">
+                        📄 Download PDF Report
+                    </button>
                 </form>
 
                 <div class="result-card" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);">
                     <div class="result-label">🔧 Model Information:</div>
-                    <div style="text-align: left; padding: 10px; background: rgba(255,255,255,0.8); border-radius: 8px; border: 1px solid #e0e0e0;">
+                    <div
+                        style="text-align: left; padding: 10px; background: rgba(255,255,255,0.8); border-radius: 8px; border: 1px solid #e0e0e0;">
                         <p style="margin: 5px 0; font-weight: 600; color: #2d3436;">
                             <i class="fas fa-code-branch"></i> <strong>Model Version:</strong> {{ model_version }}
                         </p>
@@ -494,8 +554,10 @@
                     <form method="post" action="/feedback-ui" class="feedback-form">
                         <div class="form-group">
                             <label style="color: white;">Was the prediction incorrect?</label>
-                            <label style="color: white; font-size: 0.9rem;">Your Correct Label (0 = Normal, 1 = Heart Disease):</label>
-                            <input type="number" name="correct_label" min="0" max="1" required class="feedback-input" placeholder="0 or 1">
+                            <label style="color: white; font-size: 0.9rem;">Your Correct Label (0 = Normal, 1 = Heart
+                                Disease):</label>
+                            <input type="number" name="correct_label" min="0" max="1" required class="feedback-input"
+                                placeholder="0 or 1">
                         </div>
 
                         {% for field in [
@@ -503,9 +565,10 @@
                         "cholesterol", "fasting_blood_sugar", "resting_ecg",
                         "max_heart_rate", "exercise_angina", "oldpeak", "st_slope"
                         ] %}
-                        <input type="hidden" name="{{ field }}" value="{{ form_data[field] if form_data is defined else '' }}">
+                        <input type="hidden" name="{{ field }}"
+                            value="{{ form_data[field] if form_data is defined else '' }}">
                         {% endfor %}
-                        
+
                         <button type="submit" class="feedback-btn">
                             <i class="fas fa-paper-plane"></i> Submit Feedback
                         </button>
@@ -517,19 +580,68 @@
     </div>
 
     <script>
+        // Load sample patient data
+        function loadSampleData() {
+            // Sample patient data: 45-year-old male with moderate risk factors
+            const sampleData = {
+                age: 45,
+                sex: 1,
+                chest_pain_type: 2,
+                resting_blood_pressure: 130,
+                cholesterol: 250,
+                fasting_blood_sugar: 0,
+                resting_ecg: 1,
+                max_heart_rate: 150,
+                exercise_angina: 0,
+                oldpeak: 2.3,
+                st_slope: 1
+            };
+
+            // Populate form fields
+            for (const [field, value] of Object.entries(sampleData)) {
+                const input = document.querySelector(`input[name="${field}"]`);
+                if (input) {
+                    input.value = value;
+                    // Add animation
+                    input.style.background = '#e8f5e9';
+                    setTimeout(() => {
+                        input.style.background = 'white';
+                    }, 1000);
+                }
+            }
+
+            // Show success message
+            const message = document.createElement('div');
+            message.className = 'success-message';
+            message.innerHTML = '<i class="fas fa-check-circle"></i> Sample patient data loaded successfully!';
+            message.style.animation = 'slideInDown 0.5s ease-out';
+
+            const form = document.getElementById('predictionForm');
+            form.parentElement.insertBefore(message, form);
+
+            // Remove message after 3 seconds
+            setTimeout(() => {
+                message.style.animation = 'fadeOut 0.5s ease-out';
+                setTimeout(() => message.remove(), 500);
+            }, 3000);
+
+            // Scroll to form
+            form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
         // Form submission animation
-        document.getElementById('predictionForm').addEventListener('submit', function() {
+        document.getElementById('predictionForm').addEventListener('submit', function () {
             document.getElementById('loading').style.display = 'block';
-            document.querySelector('.submit-btn').style.display = 'none';
+            document.querySelectorAll('.submit-btn').forEach(btn => btn.style.display = 'none');
         });
 
         // Input focus animations
         document.querySelectorAll('input').forEach(input => {
-            input.addEventListener('focus', function() {
+            input.addEventListener('focus', function () {
                 this.parentElement.style.transform = 'scale(1.02)';
             });
-            
-            input.addEventListener('blur', function() {
+
+            input.addEventListener('blur', function () {
                 this.parentElement.style.transform = 'scale(1)';
             });
         });
@@ -537,7 +649,7 @@
         // Smooth scroll to results if prediction exists
         var hasPrediction = document.body.getAttribute('data-has-prediction') === 'true';
         if (hasPrediction) {
-            setTimeout(function() {
+            setTimeout(function () {
                 var resultContainer = document.querySelector('.result-container');
                 if (resultContainer) {
                     resultContainer.scrollIntoView({
