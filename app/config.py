@@ -105,6 +105,6 @@ def validate_feature_value(feature_name: str, value: float) -> bool:
     """Validate a feature value against defined ranges"""
     if feature_name not in VALIDATION_RANGES:
         return True
-    
+
     ranges = VALIDATION_RANGES[feature_name]
     return ranges["min"] <= value <= ranges["max"]

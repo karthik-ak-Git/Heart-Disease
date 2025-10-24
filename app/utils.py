@@ -44,11 +44,11 @@ def safe_json_read(file_path: str, default: Any = None) -> Any:
         if not os.path.exists(file_path):
             logger.warning(f"File {file_path} does not exist. Returning default.")
             return default if default is not None else []
-        
+
         if os.path.getsize(file_path) == 0:
             logger.warning(f"File {file_path} is empty. Returning default.")
             return default if default is not None else []
-        
+
         with open(file_path, 'r') as f:
             data = json.load(f)
             logger.info(f"Successfully read {file_path}")
@@ -65,7 +65,7 @@ def safe_json_write(file_path: str, data: Any, use_lock: bool = True) -> bool:
     """Safely write JSON file with error handling and optional locking"""
     try:
         os.makedirs(os.path.dirname(file_path), exist_ok=True)
-        
+
         if use_lock:
             with safe_file_lock(file_path):
                 with open(file_path, 'w') as f:
@@ -73,7 +73,7 @@ def safe_json_write(file_path: str, data: Any, use_lock: bool = True) -> bool:
         else:
             with open(file_path, 'w') as f:
                 json.dump(data, f, indent=4)
-        
+
         logger.info(f"Successfully wrote to {file_path}")
         return True
     except Exception as e:
@@ -87,10 +87,10 @@ def safe_model_load(model_path: str) -> Optional[Any]:
         if not os.path.exists(model_path):
             logger.error(f"Model file {model_path} does not exist")
             return None
-        
+
         with open(model_path, 'rb') as f:
             model = pickle.load(f)
-        
+
         logger.info(f"Successfully loaded model from {model_path}")
         return model
     except Exception as e:
@@ -102,10 +102,10 @@ def safe_model_save(model: Any, model_path: str) -> bool:
     """Safely save model with error handling"""
     try:
         os.makedirs(os.path.dirname(model_path), exist_ok=True)
-        
+
         with open(model_path, 'wb') as f:
             pickle.dump(model, f)
-        
+
         logger.info(f"Successfully saved model to {model_path}")
         return True
     except Exception as e:
@@ -133,13 +133,13 @@ def get_model_metadata() -> Dict:
         "accuracy": "Unknown",
         "feedback_count": 0
     }
-    
+
     meta = safe_json_read(META_PATH, default_meta)
-    
+
     # Add feedback count
     feedback_data = safe_json_read(FEEDBACK_PATH, [])
     meta["feedback_count"] = len(feedback_data)
-    
+
     return meta
 
 
@@ -150,10 +150,10 @@ def update_model_metadata(version: str, accuracy: Optional[float] = None) -> boo
             "version": version,
             "last_trained": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
         }
-        
+
         if accuracy is not None:
             meta["accuracy"] = round(accuracy, 4)
-        
+
         return safe_json_write(META_PATH, meta)
     except Exception as e:
         logger.error(f"Error updating metadata: {str(e)}")

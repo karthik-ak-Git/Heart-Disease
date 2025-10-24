@@ -22,14 +22,14 @@ def generate_pdf_report(
 ) -> str:
     """
     Generate comprehensive PDF health report
-    
+
     Args:
         patient_data: Patient information
         prediction: Prediction result (0 or 1)
         probability: Confidence probability
         recommendations: List of health recommendations
         model_meta: Model metadata
-    
+
     Returns:
         Path to generated PDF file
     """
@@ -37,7 +37,7 @@ def generate_pdf_report(
         doc = SimpleDocTemplate(REPORT_PATH, pagesize=letter)
         styles = getSampleStyleSheet()
         story = []
-        
+
         # Title
         title_style = ParagraphStyle(
             'CustomTitle',
@@ -49,7 +49,7 @@ def generate_pdf_report(
         )
         story.append(Paragraph("🩺 Heart Disease Prediction Report", title_style))
         story.append(Spacer(1, 20))
-        
+
         # Report Date
         date_style = ParagraphStyle(
             'DateStyle',
@@ -61,7 +61,7 @@ def generate_pdf_report(
         report_date = datetime.now().strftime("%B %d, %Y at %I:%M %p")
         story.append(Paragraph(f"Generated on: {report_date}", date_style))
         story.append(Spacer(1, 30))
-        
+
         # Prediction Result
         result_text = "⚠️ Heart Disease Risk Detected" if prediction == 1 else "✅ No Heart Disease Detected"
         result_color = colors.red if prediction == 1 else colors.green
@@ -75,7 +75,7 @@ def generate_pdf_report(
             alignment=1
         )
         story.append(Paragraph(result_text, result_style))
-        
+
         # Confidence Score
         confidence_style = ParagraphStyle(
             'Confidence',
@@ -86,7 +86,7 @@ def generate_pdf_report(
         )
         story.append(Paragraph(f"Confidence Level: {probability:.1f}%", confidence_style))
         story.append(Spacer(1, 30))
-        
+
         # Important Disclaimer
         disclaimer_style = ParagraphStyle(
             'Disclaimer',
@@ -102,7 +102,7 @@ def generate_pdf_report(
             disclaimer_style
         ))
         story.append(Spacer(1, 20))
-        
+
         # Patient Information Table
         patient_info_data = [
             ['Parameter', 'Value', 'Unit'],
@@ -118,7 +118,7 @@ def generate_pdf_report(
             ['Oldpeak', str(patient_data.oldpeak), 'ST depression'],
             ['ST Slope', str(patient_data.st_slope), '0-2 scale']
         ]
-        
+
         patient_table = Table(patient_info_data, colWidths=[2.5*inch, 1.5*inch, 1.5*inch])
         patient_table.setStyle(TableStyle([
             ('BACKGROUND', (0, 0), (-1, 0), colors.HexColor('#3498db')),
@@ -132,16 +132,16 @@ def generate_pdf_report(
             ('GRID', (0, 0), (-1, -1), 1, colors.grey),
             ('VALIGN', (0, 0), (-1, -1), 'MIDDLE'),
         ]))
-        
+
         story.append(Paragraph("<b>Patient Information</b>", styles['Heading2']))
         story.append(Spacer(1, 10))
         story.append(patient_table)
         story.append(Spacer(1, 30))
-        
+
         # Health Recommendations
         story.append(Paragraph("<b>Personalized Health Recommendations</b>", styles['Heading2']))
         story.append(Spacer(1, 15))
-        
+
         rec_style = ParagraphStyle(
             'RecStyle',
             parent=styles['Normal'],
@@ -150,23 +150,23 @@ def generate_pdf_report(
             leftIndent=20,
             bulletIndent=10
         )
-        
+
         for tip in recommendations:
             story.append(Paragraph(f"• {tip}", rec_style))
-        
+
         story.append(Spacer(1, 30))
-        
+
         # Model Information
         story.append(Paragraph("<b>Model Information</b>", styles['Heading2']))
         story.append(Spacer(1, 10))
-        
+
         model_info_data = [
             ['Model Version', model_meta.get('version', 'Unknown')],
             ['Last Training Date', model_meta.get('last_trained', 'Not available')],
             ['Algorithm', 'Random Forest Classifier'],
             ['Features Used', '11 clinical parameters']
         ]
-        
+
         model_table = Table(model_info_data, colWidths=[2*inch, 3.5*inch])
         model_table.setStyle(TableStyle([
             ('BACKGROUND', (0, 0), (0, -1), colors.HexColor('#95a5a6')),
@@ -179,10 +179,10 @@ def generate_pdf_report(
             ('TOPPADDING', (0, 0), (-1, -1), 8),
             ('BOTTOMPADDING', (0, 0), (-1, -1), 8),
         ]))
-        
+
         story.append(model_table)
         story.append(Spacer(1, 30))
-        
+
         # Footer
         footer_style = ParagraphStyle(
             'Footer',
@@ -196,13 +196,13 @@ def generate_pdf_report(
             "It is not a substitute for professional medical advice, diagnosis, or treatment.",
             footer_style
         ))
-        
+
         # Build PDF
         doc.build(story)
-        
+
         logger.info(f"PDF report generated successfully: {REPORT_PATH}")
         return REPORT_PATH
-    
+
     except Exception as e:
         logger.error(f"Error generating PDF report: {str(e)}")
         raise

@@ -1,3 +1,5 @@
+from app.utils import update_model_metadata, logger
+from app.config import FEATURE_NAMES, MODEL_PATH, DATASET_PATH, MODEL_CONFIG
 import pandas as pd
 import pickle
 from sklearn.model_selection import train_test_split
@@ -11,8 +13,6 @@ import sys
 # Add app to path for imports
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from app.config import FEATURE_NAMES, MODEL_PATH, DATASET_PATH, MODEL_CONFIG
-from app.utils import update_model_metadata, logger
 
 # Load dataset
 try:
@@ -38,9 +38,9 @@ logger.info(f"Label distribution: {y.value_counts().to_dict()}")
 
 # Split
 X_train, X_test, y_train, y_test = train_test_split(
-    X, y, 
-    test_size=MODEL_CONFIG["test_size"], 
-    stratify=y, 
+    X, y,
+    test_size=MODEL_CONFIG["test_size"],
+    stratify=y,
     random_state=MODEL_CONFIG["random_state"]
 )
 
@@ -81,4 +81,3 @@ update_model_metadata("v1.0_initial", accuracy)
 logger.info(f"Model saved to {MODEL_PATH}")
 print(f"\n✅ Model trained and saved successfully to {MODEL_PATH}")
 print(f"📊 Accuracy: {accuracy:.2%}")
-

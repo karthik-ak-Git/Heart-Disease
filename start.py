@@ -6,6 +6,7 @@ import subprocess
 import sys
 import os
 
+
 def run_command(cmd, description):
     """Run a command and print status"""
     print(f"\n{'='*60}")
@@ -19,17 +20,18 @@ def run_command(cmd, description):
         print(f"❌ {description} failed: {e}")
         return False
 
+
 def main():
     print("🩺 Heart Disease Predictor - Quick Start")
     print("="*60)
-    
+
     # Step 1: Install production dependencies
     if not run_command(
         f"{sys.executable} -m pip install -r requirements.txt",
         "Installing production dependencies"
     ):
         print("\n⚠️ Warning: Some dependencies may not have installed")
-    
+
     # Step 2: Install additional dependencies
     print("\n📦 Installing additional dependencies...")
     packages = ["slowapi", "filelock", "python-jose[cryptography]"]
@@ -38,7 +40,7 @@ def main():
             f"{sys.executable} -m pip install {package}",
             f"Installing {package}"
         )
-    
+
     # Step 3: Check if model exists
     model_path = "app/model.pkl"
     if not os.path.exists(model_path):
@@ -49,7 +51,7 @@ def main():
             return
     else:
         print(f"\n✅ Model file found at {model_path}")
-    
+
     # Step 4: Start the application
     print("\n" + "="*60)
     print("🚀 Starting Heart Disease Predictor Application")
@@ -58,7 +60,7 @@ def main():
     print("   - Web UI:  http://localhost:8000")
     print("   - API Docs: http://localhost:8000/api/docs")
     print("\n⏸️  Press Ctrl+C to stop the server\n")
-    
+
     try:
         # Use uvicorn directly
         import uvicorn
@@ -71,6 +73,7 @@ def main():
             f"{sys.executable} -m uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload",
             shell=True
         )
+
 
 if __name__ == "__main__":
     main()
